@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="/css/Dangky.css" />
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h1>Đăng ký</h1>
+            <form id="registerForm">
+                <div>
+                    <label>Họ tên</label>
+                    <input id="hoTen" placeholder="Họ tên" required />
+                </div>
+                <div>
+                    <label>Số điện thoại</label>
+                    <input id="sdt" placeholder="Số điện thoại" required />
+                </div>
+                <div>
+                    <label>Mật khẩu</label>
+                    <input id="password" type="password" placeholder="Mật khẩu" required />
+                </div>
+                <div>
+                    <label>Căn cước công dân</label>
+                    <input id="cccd" placeholder="CCCD" required />
+                </div>
+                <div>
+                    <button type="submit">Đăng ký</button>
+                </div>
+            </form>
+            <div>
+                <span>Đã có tài khoản? <a href="/Account/Login">Đăng nhập</a></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function(event) {
+            event.preventDefault(); // Ngăn reload trang
+
+            // Lấy dữ liệu từ input
+            const userData = {
+                TenUser: document.getElementById('hoTen').value.trim(),
+                SDT: document.getElementById('sdt').value.trim(),
+                password: document.getElementById('password').value.trim(),
+                CCCD: document.getElementById('cccd').value.trim()
+            };
+
+            if (!userData.TenUser || !userData.SDT || !userData.password || !userData.CCCD) {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+
+            // Gửi request POST đến API
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+
+                if (!response.ok) {
+                    const errorMessage = await response.text();
+                    throw new Error(errorMessage || "Lỗi khi đăng ký.");
+                }
+
+                const result = await response.json();
+                alert("Đăng ký thành công! Vui lòng đăng nhập.");
+                window.location.href = "/Account/Login"; // Chuyển hướng đến trang login
+            } catch (error) {
+                console.error('Error:', error);
+                alert("Đăng ký thất bại: " + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

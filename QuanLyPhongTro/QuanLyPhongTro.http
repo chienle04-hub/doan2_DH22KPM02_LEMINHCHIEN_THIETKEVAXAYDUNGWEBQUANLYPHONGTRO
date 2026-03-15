@@ -1,0 +1,6 @@
+@QuanLyPhongTro_HostAddress = http://localhost:5264
+
+GET {{QuanLyPhongTro_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,99 @@
+﻿/* styles.css - Định dạng cho trang chủ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Định dạng cho container */
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+}
+
+/* Định dạng cho header */
+header {
+    background: #333;
+    color: #fff;
+    padding: 10px 0;
+}
+
+    header h1 {
+        text-align: center;
+    }
+
+/* Định dạng cho thanh điều hướng */
+nav ul {
+    list-style: none;
+    text-align: center;
+}
+
+    nav ul li {
+        display: inline;
+        margin: 0 15px;
+    }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+/* Định dạng cho phần hero */
+.hero {
+    background: url('images/hero.jpg') no-repeat center center/cover;
+    color: #fff;
+    padding: 100px 0;
+    text-align: center;
+}
+
+    .hero h2 {
+        font-size: 2.5em;
+    }
+
+/* Định dạng cho nút */
+.btn {
+    display: inline-block;
+    background: #0d80e4;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+/* Định dạng cho danh sách trọ */
+.properties {
+    padding: 20px 0;
+    text-align: center;
+}
+
+    .properties h2 {
+        margin-bottom: 20px;
+    }
+
+.property {
+    display: inline-block;
+    width: 30%;
+    margin: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+    .property img {
+        width: 100%;
+    }
+
+/* Định dạng cho footer */
+footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+}
